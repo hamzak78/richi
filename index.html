@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080507">
+<meta name="description" content="Twenty languages, one heart. A little love letter just for you.">
+<title>One Heart, Twenty Ways</title>
+<style>
+:root{color-scheme:dark;--bg:#080507;--pink:#ff5c78;--muted:#ae9198;--line:#ffffff19;--surface:#160d11}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 43%,#250911 0%,#100609 37%,var(--bg) 72%);color:#fff4f6;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100svh}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #ff7890;outline-offset:4px}
+main{max-width:760px;margin:auto;text-align:center;padding:clamp(25px,5vh,65px) 16px max(26px,env(safe-area-inset-bottom));min-height:100svh;display:flex;flex-direction:column;align-items:center}
+header{position:relative;z-index:1}
+.eyebrow{color:#e9899c;font-size:10px;font-weight:650;letter-spacing:.24em;text-transform:uppercase;margin:0 0 9px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(29px,6vw,48px);line-height:1.1;margin:0;color:#fff1f3;letter-spacing:-.035em}
+header p:last-child{font-size:13px;color:var(--muted);margin:10px 0 0}
+.art{position:relative;width:min(100%,620px);aspect-ratio:640/545;isolation:isolate;margin:3px auto 0}
+canvas{display:block;width:100%;height:100%}
+.dedication{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:31%;opacity:0;transition:opacity 1s ease;pointer-events:none;overflow-wrap:anywhere}
+.dedication.show{opacity:1}
+.dedication span{display:block;font-size:clamp(7px,1.7vw,10px);letter-spacing:.16em;color:#ff9dac;text-transform:uppercase;margin-bottom:6px}
+.dedication strong{display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(17px,4vw,33px);line-height:1.05;color:#fff3f5;text-shadow:0 0 14px #ff476c80}
+.dedication b{display:block;color:#ff657e;font-size:clamp(11px,2vw,16px);margin-top:7px}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:-4px}
+.btn{border:1px solid var(--line);border-radius:100px;background:#1a1014;color:#fbe9ed;padding:12px 17px;min-height:46px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{background:#2a151e}
+.btn.primary{border:1px solid #ff5270;background:#ff5270;color:#26030a;box-shadow:0 6px 26px #ff46672b}
+.btn.primary:hover{background:#ff7a90}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.status{font-size:12px;color:#f4a6b4;min-height:18px;margin:10px 0 0}
+details{width:min(100%,430px);text-align:left;margin:5px auto 0}
+summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:12px;cursor:pointer;padding:11px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:16px;color:#ff8399}
+details[open] summary:after{content:"−"}
+.panel{border:1px solid var(--line);background:#150d11;border-radius:20px;padding:19px;display:grid;gap:12px}
+label{color:#e4c5cd;font-size:12px;font-weight:600}
+.field{display:grid;gap:7px}
+input[type=text]{width:100%;min-height:44px;border:1px solid #ffffff25;border-radius:11px;background:#080609;color:#fff4f6;padding:11px 12px}
+input[type=file]{font-size:12px;color:var(--muted);width:100%;max-width:100%}
+input[type=file]::file-selector-button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#2a1821;color:#fff}
+input[type=range]{width:100%;accent-color:#ff5270}
+.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+.language-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;font-size:13px;padding:12px 0 0}
+.language-list span{display:block;color:#d6aab4;font-size:10px;margin-bottom:4px}
+.language-list b{font-weight:500}
+footer{font-size:11px;color:#94717b;padding:17px 0 0}
+@media(max-width:420px){main{padding-left:12px;padding-right:12px}.btn{padding:11px 13px;gap:5px}.art{margin-top:12px}.dedication strong{font-size:clamp(16px,4.8vw,24px)}}
+@media(prefers-reduced-motion:reduce){.dedication{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">A little love letter</p>
+<h1>One heart, twenty ways.</h1>
+<p>Every language means the same thing.</p>
+</header>
+<div class="art" role="img" aria-label="Glowing red declarations of love in twenty languages forming a heart">
+<canvas id="heart" aria-hidden="true" width="640" height="545"></canvas>
+<div class="dedication" id="dedication" aria-hidden="true"><span>Just for</span><strong id="person">My Love</strong><b>♥</b></div>
+</div>
+<div class="actions">
+<button class="btn primary" id="replay" type="button"><span aria-hidden="true">↻</span> Watch again</button>
+<button class="btn" id="music" type="button" aria-pressed="false"><span aria-hidden="true">♫</span><span id="musicLabel">Music</span></button>
+<button class="btn" id="share" type="button"><span aria-hidden="true">↗</span> Share</button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<details id="customize">
+<summary>Personalize this heart</summary>
+<div class="panel">
+<div class="field"><label for="name">Their name</label><input id="name" type="text" maxlength="32" autocomplete="off" placeholder="My Love"></div>
+<div class="field"><label for="audioFile">Choose background music (optional)</label><input id="audioFile" type="file" accept="audio/*"><p class="hint">Choose an audio file you have permission to use. Local audio plays on this device only; the share link includes the name, not the file.</p></div>
+<div class="field"><label for="volume">Music volume</label><input id="volume" type="range" min="0" max="1" step=".05" value=".45"></div>
+<button class="btn" id="copy" type="button">Copy personalized link</button>
+</div>
+</details>
+<details><summary>All 20 languages</summary><div class="panel"><div class="language-list" id="languages"></div></div></details>
+<footer>Made with love ♡</footer>
+<audio id="audio" loop preload="none"></audio>
+</main>
+<script>
+"use strict";
+// Edit these two values before uploading, if desired.
+// To enable shared music, upload your authorized audio file beside this HTML,
+// then set MUSIC_FILE = "./music.mp3". Playback always requires a user tap.
+const DEFAULT_NAME = "My Love";
+const MUSIC_FILE = "";
+const phrases = [
+ ["English","I love you","en"],["Urdu","مجھے تم سے محبت ہے","ur"],
+ ["Bengali","আমি তোমাকে ভালোবাসি","bn"],["French","Je t’aime","fr"],
+ ["Spanish","Te amo","es"],["German","Ich liebe dich","de"],
+ ["Italian","Ti amo","it"],["Portuguese","Eu te amo","pt"],
+ ["Turkish","Seni seviyorum","tr"],["Chinese","我爱你","zh"],
+ ["Japanese","愛してる","ja"],["Korean","사랑해","ko"],
+ ["Arabic","أحبك","ar"],["Russian","Я тебя люблю","ru"],
+ ["Hindi","मुझे तुमसे प्यार है","hi"],["Persian","دوستت دارم","fa"],
+ ["Dutch","Ik hou van jou","nl"],["Polish","Kocham cię","pl"],
+ ["Swedish","Jag älskar dig","sv"],["Indonesian","Aku cinta kamu","id"]
+];
+const $=id=>document.getElementById(id);
+const canvas=$("heart"),ctx=canvas.getContext("2d");
+const W=640,H=545, fonts='500 16px "Noto Sans", "Noto Nastaliq Urdu", "Noto Sans Bengali", "Segoe UI", Arial, sans-serif';
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let items=[], animation=0, started=0, lastCount=-1;
+let audioURL=null, statusTimer=null;
+const params=new URLSearchParams(location.search);
+const cleanName=v=>String(v||"").trim().slice(0,32)||DEFAULT_NAME;
+$("name").value=cleanName(params.get("name"));
+function updateName(){ $("person").textContent=cleanName($("name").value); }
+updateName();
+$("name").addEventListener("input",updateName);
+
+for(const [language,phrase,lang] of phrases){
+  const cell=document.createElement("div"),title=document.createElement("span"),word=document.createElement("b");
+  title.textContent=language;word.textContent=phrase;word.lang=lang;word.dir="auto";
+  cell.append(title,word);$("languages").append(cell);
+}
+
+function inHeart(x,y){
+  const u=(x-W/2)/252,v=(280-y)/224;
+  return Math.pow(u*u+v*v-1,3)-u*u*v*v*v<=0;
+}
+function setCanvas(){
+  const bounds=canvas.getBoundingClientRect(),scale=Math.min(3,window.devicePixelRatio||1);
+  canvas.width=Math.max(1,Math.round(bounds.width*scale));
+  canvas.height=Math.max(1,Math.round(bounds.height*scale));
+  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+  ctx.font=fonts;
+}
+function layout(){
+  items=[];ctx.font=fonts;let i=0;
+  // Find continuous horizontal intervals inside the implicit heart curve.
+  // Keep a quiet central opening where the personalized name can appear.
+  for(let y=18;y<=510;y+=24){
+    const intervals=[];let begin=-1;
+    for(let x=15;x<=625;x++){
+      const cutout=y>=210&&y<=300&&x>=215&&x<=425;
+      const inside=x<625&&inHeart(x,y-9)&&inHeart(x,y+9)&&!cutout;
+      if(inside&&begin<0)begin=x;
+      if(!inside&&begin>=0){intervals.push([begin+2,x-2]);begin=-1;}
+    }
+    for(const [left,right] of intervals){
+      const row=[];let width=0;
+      // Fill the available width, centering each run, without splitting words.
+      for(let tries=0;tries<30;tries++){
+        const phrase=phrases[i%phrases.length][1],w=ctx.measureText(phrase).width;
+        const extra=w+(row.length?11:0);
+        if(width+extra>right-left){ if(!row.length){i++;continue;}break; }
+        row.push({phrase,w,i});i++;width+=extra;
+      }
+      let x=left+(right-left-width)/2;
+      for(const entry of row){items.push({...entry,x,y});x+=entry.w+11;}
+    }
+  }
+  // Reveal from the bottom point, then sweep up and across the two lobes.
+  items.sort((a,b)=>(b.y-a.y)||a.x-b.x);
+}
+function paint(count){
+  ctx.clearRect(0,0,W,H);
+  ctx.font=fonts;ctx.textBaseline="middle";ctx.textAlign="left";ctx.direction="ltr";
+  ctx.shadowColor="#ff244f";ctx.shadowBlur=7;
+  for(let i=0;i<count;i++){
+    const p=items[i];ctx.fillStyle=["#ff4c70","#ff718b","#ed3a5c","#ff8ba0"][p.i%4];
+    ctx.fillText(p.phrase,p.x,p.y);
+  }
+  ctx.shadowBlur=0;
+}
+function step(t){
+  if(!started)started=t;
+  const progress=Math.min(1,(t-started)/6200);
+  const count=Math.min(items.length,Math.ceil(progress*items.length));
+  if(count!==lastCount){paint(count);lastCount=count;}
+  if(progress>.68)$("dedication").classList.add("show");
+  if(progress<1)animation=requestAnimationFrame(step);
+  else animation=0;
+}
+function replay(){
+  cancelAnimationFrame(animation);started=0;lastCount=-1;
+  $("dedication").classList.remove("show");paint(0);
+  if(reduced){paint(items.length);$("dedication").classList.add("show");return;}
+  animation=requestAnimationFrame(step);
+}
+function resize(){setCanvas();layout();if(animation){paint(Math.max(0,lastCount));}else{paint(items.length);}}
+window.addEventListener("resize",resize,{passive:true});
+$("replay").addEventListener("click",replay);
+setCanvas();layout();replay();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{setCanvas();layout();paint(animation?Math.max(0,lastCount):items.length);});}
+
+function notice(message){
+  $("status").textContent=message;clearTimeout(statusTimer);
+  statusTimer=setTimeout(()=>$("status").textContent="",5000);
+}
+function shareURL(){
+  if(location.protocol==="file:")return null;
+  const url=new URL(location.href);url.search="";url.hash="";
+  url.searchParams.set("name",cleanName($("name").value));return url.href;
+}
+async function copyLink(){
+  const url=shareURL();
+  if(!url){notice("Publish on GitHub Pages first to share a link.");return;}
+  try{await navigator.clipboard.writeText(url);notice("Personalized link copied!");}
+  catch{const temporary=document.createElement("textarea");temporary.value=url;temporary.style.position="fixed";temporary.style.opacity="0";document.body.append(temporary);temporary.select();let ok=false;try{ok=document.execCommand("copy");}catch{}temporary.remove();if(ok)notice("Personalized link copied!");else window.prompt("Copy this link:",url);}
+}
+$("copy").addEventListener("click",copyLink);
+$("share").addEventListener("click",async()=>{
+  const url=shareURL();if(!url){notice("Publish on GitHub Pages first to share a link.");return;}
+  if(navigator.share){try{await navigator.share({title:"One heart, twenty ways",text:"A little love letter just for you.",url});return;}catch(error){if(error.name==="AbortError")return;}}
+  await copyLink();
+});
+const audio=$("audio");audio.volume=Number($("volume").value);
+if(MUSIC_FILE)audio.src=MUSIC_FILE;
+function musicState(){
+  const active=!audio.paused;$("music").setAttribute("aria-pressed",String(active));
+  $("musicLabel").textContent=active?"Pause music":"Music";
+}
+async function playMusic(){
+  if(!audio.getAttribute("src")){$("customize").open=true;$("audioFile").focus();notice("Choose an audio file first.");return;}
+  if(!audio.paused){audio.pause();return;}
+  try{await audio.play();}catch{notice("Music could not play. Try another audio file.");}
+}
+$("music").addEventListener("click",playMusic);
+audio.addEventListener("play",musicState);audio.addEventListener("pause",musicState);
+audio.addEventListener("error",()=>notice("Audio file unavailable or unsupported."));
+$("volume").addEventListener("input",e=>audio.volume=Number(e.target.value));
+$("audioFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];if(!file)return;
+  audio.pause();if(audioURL)URL.revokeObjectURL(audioURL);
+  audioURL=URL.createObjectURL(file);audio.src=audioURL;
+  try{await audio.play();notice("Music added for this device.");}catch{notice("Tap Music to begin playback.");}
+});
+window.addEventListener("pagehide",()=>{if(audioURL)URL.revokeObjectURL(audioURL);});
+</script>
+</body>
+</html>
